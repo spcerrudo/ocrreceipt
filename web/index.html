@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Receipt Agent Console</title>
+    <link rel="stylesheet" href="/web/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar">
+        <div>
+          <h1>Receipt Agent</h1>
+          <p class="muted">GCash, Maya, and bank transfer validation for Filipino MSMEs.</p>
+        </div>
+
+        <section class="panel">
+          <div class="panel-title">Provider</div>
+          <dl id="providerStatus" class="status-grid">
+            <dt>Active</dt><dd>Loading...</dd>
+          </dl>
+        </section>
+
+        <section class="panel">
+          <div class="panel-title">Sample Receipts</div>
+          <div class="sample-list">
+            <button data-sample="gcash_valid.jpg" data-amount="500" data-order="order-gcash-001">GCash valid</button>
+            <button data-sample="maya_wrong_amount.jpg" data-amount="500" data-order="order-maya-002">Maya short amount</button>
+            <button data-sample="duplicate_gcash.jpg" data-amount="500" data-order="order-dup-003">Duplicate GCash</button>
+            <button data-sample="handwritten_receipt.jpg" data-amount="500" data-order="order-hitl-004">Low confidence</button>
+          </div>
+        </section>
+      </aside>
+
+      <section class="workspace">
+        <form id="receiptForm" class="upload-panel">
+          <div class="form-row">
+            <label>
+              Receipt image
+              <input id="imageInput" name="image" type="file" accept="image/*" required />
+            </label>
+          </div>
+
+          <div class="form-grid">
+            <label>
+              Expected amount
+              <input id="expectedAmount" name="expected_amount" type="number" value="500" step="0.01" required />
+            </label>
+            <label>
+              Order ID
+              <input id="orderId" name="order_id" type="text" value="order-001" required />
+            </label>
+          </div>
+
+          <button class="primary-action" type="submit">Process Receipt</button>
+        </form>
+
+        <section class="receipt-preview">
+          <img id="receiptPreview" src="/samples/gcash_valid.jpg" alt="Receipt preview" />
+        </section>
+
+        <section class="result-band">
+          <div>
+            <div class="eyebrow">Decision</div>
+            <div id="decision" class="decision pending">Waiting for receipt</div>
+          </div>
+          <div>
+            <div class="eyebrow">Reply</div>
+            <div id="replyMessage" class="reply">Upload a receipt or choose a sample.</div>
+          </div>
+        </section>
+
+        <section class="two-column">
+          <div class="panel">
+            <div class="panel-title">OCR Raw Text</div>
+            <pre id="rawText" class="raw-text">No OCR text yet.</pre>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title">OCR + Vision Preview</div>
+            <dl id="parsedPreviewGrid" class="data-grid"></dl>
+          </div>
+        </section>
+
+        <section class="two-column">
+          <div class="panel">
+            <div class="panel-title">Decision Trace</div>
+            <ol id="traceList" class="trace-list"></ol>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title">Extracted Fields</div>
+            <dl id="fieldsGrid" class="data-grid"></dl>
+          </div>
+        </section>
+
+        <section class="two-column">
+          <div class="panel">
+            <div class="panel-title">Confidence Scores</div>
+            <dl id="confidenceGrid" class="data-grid"></dl>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title">Today Summary</div>
+            <dl id="summaryGrid" class="data-grid"></dl>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="/web/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,20 @@
+[project]
+name = "ocrreceipt"
+version = "0.1.0"
+description = "Explainable agentic GCash/Maya/bank receipt processor for Filipino MSMEs"
+requires-python = ">=3.9"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "python-multipart>=0.0.9",
+    "paddleocr",
+    "paddlepaddle",
+    "boto3>=1.34.0",
+    "gspread>=6.0.0",
+]
+
+[tool.setuptools]
+packages = ["agent", "ocr", "providers", "sheets", "boilerplate", "integrations"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
